@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InformUser – Phase 0 Test-TODO</title>
+    <style>
+        :root {
+            --bg: #f3f6fa;
+            --panel: #ffffff;
+            --text: #1d2733;
+            --muted: #5d6b7a;
+            --line: #d8e0e8;
+            --accent: #1e5a8a;
+            --accent-soft: #eaf3fb;
+            --ok: #186a3b;
+            --warn: #8a5a00;
+            --danger: #9d2a2a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.5;
+        }
+
+        .page {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 28px 22px 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #163f62, #2874aa);
+            color: white;
+            border-radius: 14px;
+            padding: 28px 30px;
+            box-shadow: 0 8px 24px rgba(23, 61, 92, 0.18);
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 2rem;
+        }
+
+        header p {
+            margin: 4px 0;
+            color: #e9f3fb;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        button, .button {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            background: var(--accent);
+            color: white;
+        }
+
+        button.secondary {
+            background: #66717d;
+        }
+
+        button.danger {
+            background: var(--danger);
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .summary-card, section {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(29, 39, 51, 0.06);
+        }
+
+        .summary-card {
+            padding: 15px;
+        }
+
+        .summary-card strong {
+            display: block;
+            font-size: 1.45rem;
+            color: var(--accent);
+        }
+
+        section {
+            margin: 18px 0;
+            overflow: hidden;
+        }
+
+        section h2 {
+            margin: 0;
+            padding: 16px 20px;
+            background: var(--accent-soft);
+            border-bottom: 1px solid var(--line);
+            color: #153f5f;
+            font-size: 1.25rem;
+        }
+
+        .section-note {
+            margin: 0;
+            padding: 13px 20px;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            vertical-align: top;
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        th {
+            background: #f7f9fb;
+            color: #33465a;
+            font-size: 0.9rem;
+        }
+
+        tr:last-child td {
+            border-bottom: 0;
+        }
+
+        tr.done td {
+            background: #edf8f1;
+        }
+
+        .check-col {
+            width: 54px;
+            text-align: center;
+        }
+
+        .nr-col {
+            width: 62px;
+            white-space: nowrap;
+        }
+
+        .activity-col {
+            width: 43%;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--ok);
+        }
+
+        code {
+            background: #eef2f6;
+            border: 1px solid #d8e0e8;
+            border-radius: 4px;
+            padding: 2px 5px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.92em;
+            overflow-wrap: anywhere;
+        }
+
+        .status-ok { color: var(--ok); font-weight: bold; }
+        .status-warn { color: var(--warn); font-weight: bold; }
+        .status-danger { color: var(--danger); font-weight: bold; }
+
+        .final-box {
+            padding: 18px 20px;
+        }
+
+        .final-box label {
+            display: block;
+            margin: 9px 0;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font: inherit;
+            resize: vertical;
+        }
+
+        footer {
+            margin-top: 26px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 760px) {
+            .page { padding: 12px; }
+            header { padding: 20px; }
+            table, thead, tbody, th, td, tr { display: block; }
+            thead { display: none; }
+            tr { border-bottom: 2px solid var(--line); padding: 8px 0; }
+            td { border-bottom: 0; padding: 7px 12px; }
+            td::before {
+                display: block;
+                font-weight: bold;
+                color: var(--muted);
+                margin-bottom: 2px;
+            }
+            td:nth-child(1)::before { content: "Erledigt"; }
+            td:nth-child(2)::before { content: "Nr."; }
+            td:nth-child(3)::before { content: "Tätigkeit"; }
+            td:nth-child(4)::before { content: "Erwartetes Ergebnis"; }
+            .check-col, .nr-col, .activity-col { width: auto; text-align: left; }
+        }
+
+        @media print {
+            body { background: white; }
+            .page { max-width: none; padding: 0; }
+            header, section, .summary-card { box-shadow: none; }
+            .toolbar { display: none; }
+            section { break-inside: avoid; }
+            input[type="checkbox"] { appearance: none; border: 1px solid #333; }
+            input[type="checkbox"]:checked::after { content: "✓"; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header>
+        <h1>InformUser – Phase 0</h1>
+        <p><strong>TODO-Liste zum Testen der konfigurierten Umgebung</strong></p>
+        <p>Datenbank: <code>easyit_leipzig</code> · Transport: PHPMailer → Sendmail → Mailpit</p>
+        <p>Projektaufruf: <code>http://localhost/InformUser_Phase_0/</code></p>
+    </header>
+
+    <div class="toolbar">
+        <button type="button" onclick="checkAll()">Alle markieren</button>
+        <button type="button" class="secondary" onclick="uncheckAll()">Alle zurücksetzen</button>
+        <button type="button" class="secondary" onclick="window.print()">Drucken / PDF</button>
+        <button type="button" class="danger" onclick="clearStoredState()">Gespeicherten Stand löschen</button>
+        <a class="button" href="http://localhost:8025" target="_blank" rel="noopener">Mailpit öffnen</a>
+    </div>
+
+    <div class="summary">
+        <div class="summary-card"><strong id="doneCount">0</strong> Aufgaben erledigt</div>
+        <div class="summary-card"><strong id="openCount">0</strong> Aufgaben offen</div>
+        <div class="summary-card"><strong id="progressValue">0 %</strong> Gesamtfortschritt</div>
+        <div class="summary-card"><strong>Phase 0</strong> Referenzstand</div>
+    </div>
+
+    <section>
+        <h2>1. Voraussetzungen prüfen</h2>
+        <p class="section-note">Zuerst werden XAMPP, Mailpit und die Projektdateien geprüft.</p>
+        <table>
+            <thead><tr><th class="check-col">✓</th><th class="nr-col">Nr.</th><th class="activity-col">Tätigkeit</th><th>Erwartetes Ergebnis</th></tr></thead>
+            <tbody>
+                <tr><td class="check-col"><input type="checkbox" data-id="1.1"></td><td>1.1</td><td>XAMPP starten und kontrollieren, ob Apache und MySQL aktiv sind.</td><td>Apache und MySQL werden in der XAMPP-Systemsteuerung als aktiv angezeigt.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="1.2"></td><td>1.2</td><td>Prüfen, ob Mailpit unter <code>D:\xampp\mailpit\mailpit.exe</code> vorhanden ist.</td><td>Die Datei <code>mailpit.exe</code> ist am konfigurierten Speicherort vorhanden.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="1.3"></td><td>1.3</td><td>Mailpit starten.</td><td>Mailpit läuft ohne Fehlermeldung und wartet auf eingehende Nachrichten.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="1.4"></td><td>1.4</td><td><code>http://localhost:8025</code> im Browser öffnen.</td><td>Die Mailpit-Weboberfläche wird angezeigt.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="1.5"></td><td>1.5</td><td>Projektordner nach <code>C:\xampp\htdocs\InformUser_Phase_0</code> kopieren.</td><td>Die Datei <code>index.php</code> liegt direkt im Projektwurzelverzeichnis.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>2. Zentrale Konfiguration prüfen</h2>
+        <p class="section-note">Die Originalklasse bleibt unverändert; Datenbank und Transport werden außerhalb der Klasse konfiguriert.</p>
+        <table>
+            <thead><tr><th class="check-col">✓</th><th class="nr-col">Nr.</th><th class="activity-col">Tätigkeit</th><th>Erwartetes Ergebnis</th></tr></thead>
+            <tbody>
+                <tr><td class="check-col"><input type="checkbox" data-id="2.1"></td><td>2.1</td><td>Datei <code>library/php/classes/config.php</code> öffnen.</td><td>Als Datenbank ist <code>easyit_leipzig</code> eingetragen.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="2.2"></td><td>2.2</td><td>DSN, Benutzer und Passwort mit der lokalen XAMPP-Konfiguration vergleichen.</td><td>Die PDO-Verbindung verwendet <code>127.0.0.1:3306</code>, den korrekten Benutzer und das korrekte Passwort.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="2.3"></td><td>2.3</td><td>Datei <code>library/php/classes/mail_transport.php</code> öffnen.</td><td>Der Treiber ist <code>sendmail</code> und die Umgebung ist <code>development</code>.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="2.4"></td><td>2.4</td><td>Den Wert <code>sendmail_command</code> kontrollieren.</td><td>Der Befehl verweist auf <code>D:\xampp\mailpit\mailpit.exe sendmail -S 127.0.0.1:1025</code>.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="2.5"></td><td>2.5</td><td>Prüfen, ob <code>InformUser.php</code> und <code>Message.php</code> im Klassenverzeichnis vorhanden sind.</td><td>Beide Ausgangsklassen sind vorhanden und wurden für Phase 0 nicht strukturell verändert.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>3. Datenbank einrichten</h2>
+        <p class="section-note">Die SQL-Dateien müssen in der angegebenen Reihenfolge importiert werden.</p>
+        <table>
+            <thead><tr><th class="check-col">✓</th><th class="nr-col">Nr.</th><th class="activity-col">Tätigkeit</th><th>Erwartetes Ergebnis</th></tr></thead>
+            <tbody>
+                <tr><td class="check-col"><input type="checkbox" data-id="3.1"></td><td>3.1</td><td>phpMyAdmin über <code>http://localhost/phpmyadmin</code> öffnen.</td><td>phpMyAdmin wird angezeigt und der MySQL-Server ist erreichbar.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="3.2"></td><td>3.2</td><td><code>sql/00_create_database.sql</code> importieren.</td><td>Die Datenbank <code>easyit_leipzig</code> wird angelegt oder ausgewählt.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="3.3"></td><td>3.3</td><td><code>sql/01_create_tables.sql</code> importieren.</td><td>Die Tabellen <code>role</code>, <code>user</code>, <code>account</code>, <code>message</code> und <code>message_user</code> sind vorhanden.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="3.4"></td><td>3.4</td><td><code>sql/02_insert_example_data.sql</code> importieren.</td><td>Vier Rollen, sieben Benutzer, Rollenzuordnungen und Beispielnachrichten werden angelegt.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="3.5"></td><td>3.5</td><td><code>sql/03_verify_phase_0.sql</code> ausführen.</td><td>Die Prüfabfragen liefern Datensätze ohne SQL-Fehler.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="3.6"></td><td>3.6</td><td>Tabelleninhalte in phpMyAdmin stichprobenartig öffnen.</td><td>Die Beispielrollen, Benutzer, Konten und Nachrichten sind lesbar und plausibel miteinander verknüpft.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>4. index.php und Grundstatus testen</h2>
+        <table>
+            <thead><tr><th class="check-col">✓</th><th class="nr-col">Nr.</th><th class="activity-col">Tätigkeit</th><th>Erwartetes Ergebnis</th></tr></thead>
+            <tbody>
+                <tr><td class="check-col"><input type="checkbox" data-id="4.1"></td><td>4.1</td><td><code>http://localhost/InformUser_Phase_0/</code> öffnen.</td><td>Die zentrale Testoberfläche wird ohne PHP-Fatal-Error angezeigt.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="4.2"></td><td>4.2</td><td>Den angezeigten Datenbankstatus kontrollieren.</td><td>Die Verbindung zu <code>easyit_leipzig</code> wird als erfolgreich angezeigt.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="4.3"></td><td>4.3</td><td>Die Tabellenzähler kontrollieren.</td><td>Die erwarteten Rollen, Benutzer und Beispieldatensätze werden gezählt.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="4.4"></td><td>4.4</td><td>Absender- und Empfängerauswahllisten öffnen.</td><td>Rollen und Benutzer aus der Datenbank stehen zur Auswahl.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="4.5"></td><td>4.5</td><td>Transportstatus auf der Startseite prüfen.</td><td>PHPMailer, Sendmail und der konfigurierte Mailpit-Aufruf werden angezeigt.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>5. E-Mail-Versand über PHPMailer und Mailpit testen</h2>
+        <p class="section-note">Es darf keine direkte SMTP-Umstellung der Klasse erfolgen. Der Test muss über PHPMailer und den Sendmail-Aufruf laufen.</p>
+        <table>
+            <thead><tr><th class="check-col">✓</th><th class="nr-col">Nr.</th><th class="activity-col">Tätigkeit</th><th>Erwartetes Ergebnis</th></tr></thead>
+            <tbody>
+                <tr><td class="check-col"><input type="checkbox" data-id="5.1"></td><td>5.1</td><td>In der <code>index.php</code> einen gültigen Absender auswählen.</td><td>Absendername und Absenderadresse werden aus Rolle oder Benutzer geladen.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="5.2"></td><td>5.2</td><td>Einen einzelnen Benutzer als Empfänger auswählen.</td><td>Empfängername und E-Mail-Adresse werden übernommen.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="5.3"></td><td>5.3</td><td>Versandmodus <code>email</code> wählen, Betreff und Inhalt eintragen und Test ausführen.</td><td>Die Testoberfläche meldet einen erfolgreichen Versand oder zeigt einen konkreten Sendmail-Fehler.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="5.4"></td><td>5.4</td><td>Mailpit-Weboberfläche aktualisieren.</td><td>Die soeben erzeugte E-Mail erscheint im Mailpit-Posteingang.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="5.5"></td><td>5.5</td><td>Die E-Mail in Mailpit öffnen.</td><td>Absender, Empfänger, Betreff, HTML-Inhalt, Hinweistext, Signatur und eingebettetes Logo sind erkennbar.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="5.6"></td><td>5.6</td><td>Den Test mit einer Adresse der Domain <code>gmail.com</code> wiederholen.</td><td>Auch die Gmail-Sonderbehandlung der unveränderten Klasse erzeugt eine Nachricht in Mailpit.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="5.7"></td><td>5.7</td><td>Eine Rolle als Empfänger wählen und erneut im Modus <code>email</code> testen.</td><td>Für die der Rolle zugeordneten Benutzer werden einzelne Nachrichten in Mailpit erzeugt.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>6. Interne Nachrichten testen</h2>
+        <table>
+            <thead><tr><th class="check-col">✓</th><th class="nr-col">Nr.</th><th class="activity-col">Tätigkeit</th><th>Erwartetes Ergebnis</th></tr></thead>
+            <tbody>
+                <tr><td class="check-col"><input type="checkbox" data-id="6.1"></td><td>6.1</td><td>Versandmodus <code>message</code> auswählen.</td><td>Der E-Mail-Versand ist für diesen Test nicht erforderlich.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="6.2"></td><td>6.2</td><td>Eine interne Nachricht an einen einzelnen Benutzer senden.</td><td>In <code>message</code> entsteht ein neuer Nachrichtendatensatz.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="6.3"></td><td>6.3</td><td>Tabelle <code>message_user</code> prüfen.</td><td>Die neue Nachricht ist dem gewählten Benutzer mit <code>is_read = 0</code> zugeordnet.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="6.4"></td><td>6.4</td><td>Eine interne Nachricht an eine Rolle senden.</td><td>Für alle Mitglieder der Rolle entstehen passende Zuordnungen in <code>message_user</code>.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="6.5"></td><td>6.5</td><td>Die Nachrichtenübersicht in der <code>index.php</code> aktualisieren.</td><td>Die neu angelegten internen Nachrichten werden in der Oberfläche angezeigt.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>7. Kombinationsmodus testen</h2>
+        <table>
+            <thead><tr><th class="check-col">✓</th><th class="nr-col">Nr.</th><th class="activity-col">Tätigkeit</th><th>Erwartetes Ergebnis</th></tr></thead>
+            <tbody>
+                <tr><td class="check-col"><input type="checkbox" data-id="7.1"></td><td>7.1</td><td>Versandmodus <code>both</code> auswählen und einen Einzelbenutzer informieren.</td><td>Es entsteht sowohl eine E-Mail in Mailpit als auch eine interne Nachricht in der Datenbank.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="7.2"></td><td>7.2</td><td>Den Modus <code>both</code> mit einer Empfängerrolle testen.</td><td>Für jedes Rollenmitglied werden beide vorgesehenen Informationswege ausgeführt.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="7.3"></td><td>7.3</td><td>Mailpit-Nachrichten und Datenbankeinträge miteinander vergleichen.</td><td>Empfängeranzahl und Empfänger-IDs stimmen mit den Rollenzuordnungen überein.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>8. Bekannte Grenzfälle dokumentieren</h2>
+        <p class="section-note">In Phase 0 sollen Mängel reproduzierbar sichtbar werden; sie werden noch nicht in den Originalklassen beseitigt.</p>
+        <table>
+            <thead><tr><th class="check-col">✓</th><th class="nr-col">Nr.</th><th class="activity-col">Tätigkeit</th><th>Erwartetes Ergebnis</th></tr></thead>
+            <tbody>
+                <tr><td class="check-col"><input type="checkbox" data-id="8.1"></td><td>8.1</td><td>Modus <code>intelligent</code> ausführen.</td><td>Es wird dokumentiert, dass dieser Switch-Zweig derzeit keine Versandlogik enthält.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="8.2"></td><td>8.2</td><td>Einen nicht vorhandenen Benutzer oder eine nicht vorhandene Rolle testen, sofern die Oberfläche dies zulässt.</td><td>Das aktuelle Verhalten beziehungsweise die aktuelle Warnung wird unverändert dokumentiert.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="8.3"></td><td>8.3</td><td>Mailpit beenden und einen E-Mail-Test ausführen.</td><td>Der Fehlerfall ist reproduzierbar; die Oberfläche oder das Protokoll zeigt den fehlgeschlagenen Sendmail-Aufruf.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="8.4"></td><td>8.4</td><td>Mailpit wieder starten und denselben Test wiederholen.</td><td>Der Versand funktioniert nach Wiederherstellung der Testabhängigkeit erneut.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="8.5"></td><td>8.5</td><td>Prüfen, ob Benutzer mit <code>opt_in = 0</code> dennoch eine E-Mail erhalten.</td><td>Das aktuelle Verhalten wird als Referenz für die spätere Korrektur dokumentiert.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>9. Abschluss und Abnahme</h2>
+        <table>
+            <thead><tr><th class="check-col">✓</th><th class="nr-col">Nr.</th><th class="activity-col">Tätigkeit</th><th>Erwartetes Ergebnis</th></tr></thead>
+            <tbody>
+                <tr><td class="check-col"><input type="checkbox" data-id="9.1"></td><td>9.1</td><td>Kontrollieren, ob alle drei funktionsfähigen Modi getestet wurden.</td><td><code>email</code>, <code>message</code> und <code>both</code> wurden jeweils mindestens einmal erfolgreich ausgeführt.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="9.2"></td><td>9.2</td><td>Prüfen, ob Mailpit mindestens eine Einzel- und eine Rollen-E-Mail enthält.</td><td>Beide Empfängerarten sind im Mailpit-Posteingang nachweisbar.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="9.3"></td><td>9.3</td><td>Prüfen, ob interne Einzel- und Rollennachrichten in der Datenbank vorhanden sind.</td><td>Die Tabellen <code>message</code> und <code>message_user</code> enthalten passende Testdatensätze.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="9.4"></td><td>9.4</td><td>Die unveränderten Ausgangsdateien mit der Sicherung vergleichen.</td><td><code>InformUser.php</code> und <code>Message.php</code> entsprechen weiterhin dem Phase-0-Ausgangsstand.</td></tr>
+                <tr><td class="check-col"><input type="checkbox" data-id="9.5"></td><td>9.5</td><td>Testergebnis und bekannte Fehler im Notizfeld dokumentieren.</td><td>Ein nachvollziehbares Abnahmeprotokoll für den Beginn von Phase 1 liegt vor.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Testnotizen und Abnahmeprotokoll</h2>
+        <div class="final-box">
+            <label for="tester"><strong>Tester:</strong></label>
+            <input id="tester" type="text" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px" placeholder="Name">
+            <label for="testdate"><strong>Testdatum:</strong></label>
+            <input id="testdate" type="date" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px">
+            <label for="notes"><strong>Festgestellte Fehler, Abweichungen und Hinweise:</strong></label>
+            <textarea id="notes" placeholder="Hier Testergebnisse und Fehlermeldungen eintragen."></textarea>
+            <label><input type="checkbox" id="acceptance"> <strong>Phase 0 ist als reproduzierbare Testumgebung abgenommen.</strong></label>
+        </div>
+    </section>
+
+    <footer>
+        InformUser Phase 0 · Testgrundlage für die schrittweise Überarbeitung von InformUser.php und Message.php
+    </footer>
+</div>
+
+<script>
+(function () {
+    const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
+    const tester = document.getElementById('tester');
+    const testdate = document.getElementById('testdate');
+    const notes = document.getElementById('notes');
+    const acceptance = document.getElementById('acceptance');
+
+    function key(id) { return 'informuser_phase0_' + id; }
+
+    boxes.forEach(box => {
+        box.checked = localStorage.getItem(key(box.dataset.id)) === '1';
+        box.closest('tr').classList.toggle('done', box.checked);
+        box.addEventListener('change', () => {
+            localStorage.setItem(key(box.dataset.id), box.checked ? '1' : '0');
+            box.closest('tr').classList.toggle('done', box.checked);
+            updateProgress();
+        });
+    });
+
+    tester.value = localStorage.getItem(key('tester')) || '';
+    testdate.value = localStorage.getItem(key('testdate')) || '';
+    notes.value = localStorage.getItem(key('notes')) || '';
+    acceptance.checked = localStorage.getItem(key('acceptance')) === '1';
+
+    tester.addEventListener('input', () => localStorage.setItem(key('tester'), tester.value));
+    testdate.addEventListener('change', () => localStorage.setItem(key('testdate'), testdate.value));
+    notes.addEventListener('input', () => localStorage.setItem(key('notes'), notes.value));
+    acceptance.addEventListener('change', () => localStorage.setItem(key('acceptance'), acceptance.checked ? '1' : '0'));
+
+    window.checkAll = function () {
+        boxes.forEach(box => {
+            box.checked = true;
+            box.closest('tr').classList.add('done');
+            localStorage.setItem(key(box.dataset.id), '1');
+        });
+        updateProgress();
+    };
+
+    window.uncheckAll = function () {
+        boxes.forEach(box => {
+            box.checked = false;
+            box.closest('tr').classList.remove('done');
+            localStorage.setItem(key(box.dataset.id), '0');
+        });
+        updateProgress();
+    };
+
+    window.clearStoredState = function () {
+        if (!confirm('Gespeicherten Teststand wirklich löschen?')) return;
+        Object.keys(localStorage)
+            .filter(k => k.startsWith('informuser_phase0_'))
+            .forEach(k => localStorage.removeItem(k));
+        location.reload();
+    };
+
+    function updateProgress() {
+        const done = boxes.filter(box => box.checked).length;
+        const total = boxes.length;
+        const open = total - done;
+        const pct = total ? Math.round(done / total * 100) : 0;
+        document.getElementById('doneCount').textContent = done;
+        document.getElementById('openCount').textContent = open;
+        document.getElementById('progressValue').textContent = pct + ' %';
+    }
+
+    if (!testdate.value) {
+        const d = new Date();
+        const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        testdate.value = local;
+        localStorage.setItem(key('testdate'), local);
+    }
+
+    updateProgress();
+})();
+</script>
+</body>
+</html>

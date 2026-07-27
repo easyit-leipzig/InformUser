@@ -1,0 +1,7 @@
+InformUser Phase 0.2.1
+
+- maximales Anhangslimit von 5 auf 20 erhöht
+- Hinweistext in index.php aktualisiert
+- HTML-Testanleitung um Tests mit 20 und 21 Dateien ergänzt
+- README um erforderliche PHP-Upload-Grenzen ergänzt
+- maximale Dateigröße je Anhang bleibt 10 MB

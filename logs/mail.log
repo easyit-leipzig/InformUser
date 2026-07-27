@@ -1,0 +1,127 @@
+{
+    "timestamp": "2026-07-26T16:31:37+02:00",
+    "transport": "PHPMailer-compatible\/sendmail",
+    "command": "C:\\Programme\\\\Tools\\mailpit\\mailpit.exe sendmail -S 127.0.0.1:1025",
+    "from": [
+        "admin@easyit-leipzig.test",
+        "easyIT Leipzig Administration"
+    ],
+    "to": [
+        [
+            "lia.beispiel@example.test",
+            "Lia Beispiel"
+        ]
+    ],
+    "bcc": [],
+    "subject": "Phase-0 E-Mail-Test",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+}
+{
+    "timestamp": "2026-07-26T16:44:51+02:00",
+    "transport": "PHPMailer-compatible\/sendmail",
+    "command": "C:\\Programme\\\\Tools\\mailpit\\mailpit.exe sendmail -S 127.0.0.1:1025",
+    "from": [
+        "admin@easyit-leipzig.test",
+        "easyIT Leipzig Administration"
+    ],
+    "to": [
+        [
+            "olaf.thiele@example.test",
+            "Olaf Thiele"
+        ]
+    ],
+    "bcc": [],
+    "subject": "Phase-0 E-Mail-Test",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+}
+{
+    "timestamp": "2026-07-26T16:45:53+02:00",
+    "transport": "PHPMailer-compatible\/sendmail",
+    "command": "C:\\Programme\\\\Tools\\mailpit\\mailpit.exe sendmail -S 127.0.0.1:1025",
+    "from": [
+        "admin@easyit-leipzig.test",
+        "easyIT Leipzig Administration"
+    ],
+    "to": [
+        [
+            "lia.beispiel@example.test",
+            "Lia Beispiel"
+        ]
+    ],
+    "bcc": [],
+    "subject": "Phase-0 E-Mail-Test",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+}
+{
+    "timestamp": "2026-07-26T16:46:50+02:00",
+    "transport": "PHPMailer-compatible\/sendmail",
+    "command": "C:\\Programme\\\\Tools\\mailpit\\mailpit.exe sendmail -S 127.0.0.1:1025",
+    "from": [
+        "admin@easyit-leipzig.test",
+        "easyIT Leipzig Administration"
+    ],
+    "to": [
+        [
+            "mia.test@example.test",
+            "Mia Test"
+        ]
+    ],
+    "bcc": [],
+    "subject": "Phase-0 E-Mail-Test",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+}
+{
+    "timestamp": "2026-07-26T16:55:08+02:00",
+    "transport": "PHPMailer-compatible\/sendmail",
+    "command": "D:\\xampp\\mailpit\\mailpit.exe sendmail -S 127.0.0.1:1025",
+    "from": [
+        "admin@easyit-leipzig.test",
+        "easyIT Leipzig Administration"
+    ],
+    "to": [
+        [
+            "lia.beispiel@example.test",
+            "Lia Beispiel"
+        ]
+    ],
+    "bcc": [],
+    "subject": "Phase-0 E-Mail-Test",
+    "attachments": [
+        {
+            "path": "D:\\xampp\\htdocs\\InformUser\/runtime_uploads\/f1c171cc8e778edd_lucid-origin_professional_photo_of_The_photos_should_depict_real_calm_teaching_situations_in_-0__7_.jpg",
+            "name": "lucid-origin_professional_photo_of_The_photos_should_depict_real_calm_teaching_situations_in_-0 (7).jpg",
+            "size": 254057
+        },
+        {
+            "path": "D:\\xampp\\htdocs\\InformUser\/runtime_uploads\/58cb29e3d532f5ce_lucid-origin_professional_photo_of_The_photos_should_depict_real_calm_teaching_situations_in_-0__6_.jpg",
+            "name": "lucid-origin_professional_photo_of_The_photos_should_depict_real_calm_teaching_situations_in_-0 (6).jpg",
+            "size": 193204
+        },
+        {
+            "path": "D:\\xampp\\htdocs\\InformUser\/runtime_uploads\/15c61e6e3b85654e_lucid-origin_professional_photo_of_The_photos_should_depict_real_calm_teaching_situations_in_-0__5_.jpg",
+            "name": "lucid-origin_professional_photo_of_The_photos_should_depict_real_calm_teaching_situations_in_-0 (5).jpg",
+            "size": 218632
+        },
+        {
+            "path": "D:\\xampp\\htdocs\\InformUser\/runtime_uploads\/482f8583f8696f40_lucid-origin_professional_photo_of_The_photos_should_depict_real_calm_teaching_situations_in_-0__4_.jpg",
+            "name": "lucid-origin_professional_photo_of_The_photos_should_depict_real_calm_teaching_situations_in_-0 (4).jpg",
+            "size": 228278
+        },
+        {
+            "path": "D:\\xampp\\htdocs\\InformUser\/runtime_uploads\/885533afb06d2e07_lucid-origin_professional_photo_of_The_photos_should_depict_real_calm_teaching_situations_in_-0__3_.jpg",
+            "name": "lucid-origin_professional_photo_of_The_photos_should_depict_real_calm_teaching_situations_in_-0 (3).jpg",
+            "size": 230468
+        }
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+}

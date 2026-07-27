@@ -1,0 +1,7 @@
+INFORMUSER – PRODUCE
+
+Zweck: produktiver Serverbetrieb.
+Mailtransport: systemweites Sendmail (/usr/sbin/sendmail -bs).
+Debugmodus: deaktiviert.
+Git-Metadaten und lokale Testdateien sind aus diesem Stand entfernt.
+Vor dem Upload sind die produktiven Datenbank- und Absenderdaten zu prüfen.

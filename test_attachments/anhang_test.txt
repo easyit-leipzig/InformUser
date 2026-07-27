@@ -1,0 +1,2 @@
+InformUser Phase 0.2 – Testanhang
+Diese Datei dient zur Prüfung des Dateianhangs über PHPMailer, Sendmail und Mailpit.

@@ -1,0 +1,6 @@
+INFORMUSER – DEVELOP
+
+Zweck: lokale Entwicklung und Tests.
+Datenbank: easyit_leipzig auf 127.0.0.1, Benutzer root, leeres Passwort.
+Mailtransport: Mailpit über D:\xampp\mailpit\mailpit.exe.
+Git-Metadaten dürfen in diesem Stand vorhanden sein.

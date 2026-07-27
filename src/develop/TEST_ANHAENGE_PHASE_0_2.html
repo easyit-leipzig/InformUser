@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phase 0.2.1 – Anhänge testen</title><style>body{font-family:Arial,sans-serif;background:#f3f6fa;color:#1d2733;margin:0}.page{max-width:1000px;margin:auto;padding:28px}h1{background:#183f60;color:#fff;padding:24px;border-radius:12px}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:12px;border:1px solid #d8e0e8;text-align:left;vertical-align:top}th{background:#eaf3fb}input{width:20px;height:20px}code{background:#eef2f6;padding:2px 5px;border-radius:4px}.ok{color:#186a3b;font-weight:bold}</style></head><body><div class="page"><h1>InformUser Phase 0.2.1 – Bis zu 20 Dateianhänge testen</h1><table><thead><tr><th>✓</th><th>Tätigkeit</th><th>Erwartetes Ergebnis</th></tr></thead><tbody>
+<tr><td><input type="checkbox"></td><td>Mailpit und XAMPP starten.</td><td>Apache, MySQL und Mailpit sind erreichbar.</td></tr>
+<tr><td><input type="checkbox"></td><td><code>http://localhost/InformUser_Phase_0/</code> öffnen.</td><td>Im Testformular wird das Feld <strong>Dateianhänge</strong> angezeigt.</td></tr>
+<tr><td><input type="checkbox"></td><td>Versandmodus <code>E-Mail</code> wählen und <code>test_attachments/anhang_test.txt</code> auswählen.</td><td>Der Test wird ohne PHP- oder Uploadfehler ausgeführt.</td></tr>
+<tr><td><input type="checkbox"></td><td>Mailpit unter <code>http://localhost:8025</code> öffnen.</td><td>Die neue Nachricht enthält <code>anhang_test.txt</code> als herunterladbaren Anhang.</td></tr>
+<tr><td><input type="checkbox"></td><td>Die heruntergeladene Datei öffnen.</td><td>Der Inhalt ist vollständig und unverändert.</td></tr>
+<tr><td><input type="checkbox"></td><td>Zwei unterschiedliche Dateien gleichzeitig versenden.</td><td>Beide Dateien erscheinen einzeln mit korrektem Dateinamen.</td></tr>
+
+<tr><td><input type="checkbox"></td><td>20 kleine Testdateien gleichzeitig auswählen und versenden.</td><td>Alle 20 Dateien werden angenommen und erscheinen einzeln in der Mailpit-Nachricht.</td></tr>
+<tr><td><input type="checkbox"></td><td>21 Dateien gleichzeitig auswählen und versenden.</td><td>Die Testumgebung bricht mit der Meldung <code>Es sind höchstens 20 Anhänge erlaubt.</code> ab.</td></tr>
+<tr><td><input type="checkbox"></td><td>Modus <code>Beide Kanäle</code> mit Anhang testen.</td><td>Die E-Mail enthält den Anhang; zusätzlich entsteht die interne Nachricht ohne Dateianhang.</td></tr>
+<tr><td><input type="checkbox"></td><td>Eine nicht erlaubte Dateiendung auswählen.</td><td>Die Testumgebung lehnt die Datei mit einer verständlichen Meldung ab.</td></tr>
+<tr><td><input type="checkbox"></td><td>Mailprotokoll kontrollieren.</td><td>Der Eintrag enthält Name, Pfad und Größe des übertragenen Anhangs.</td></tr>
+</tbody></table><p class="ok">Abnahme: Der Anhang ist in Mailpit sichtbar, herunterladbar und inhaltlich unverändert.</p></div></body></html>

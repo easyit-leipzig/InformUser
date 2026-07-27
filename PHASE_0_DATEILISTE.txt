@@ -1,0 +1,25 @@
+InformUser_Phase_0/
+├── index.php
+├── README_PHASE_0.md
+├── PHASE_0_DATEILISTE.txt
+├── sql/
+│   ├── 00_create_database.sql
+│   ├── 01_create_tables.sql
+│   ├── 02_insert_example_data.sql
+│   └── 03_verify_phase_0.sql
+└── library/
+    ├── ini/settings.ini
+    └── php/
+        ├── images/logo.png
+        ├── inc/email_signature.inc
+        └── classes/
+            ├── config.php
+            ├── mail_transport.php
+            ├── InformUser.php (unverändert)
+            ├── Message.php (unverändert)
+            ├── functions.php
+            ├── test_runner.php
+            ├── classes/User.php
+            └── PHPMailer/PHPMailer/
+                ├── Exception.php
+                └── PHPMailer.php (zentraler Sendmail-Testadapter)
